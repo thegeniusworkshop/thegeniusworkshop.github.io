@@ -96,13 +96,29 @@
     text-decoration: none; color: inherit;
     transition: transform .15s ease, box-shadow .15s ease;
   }
-  a.card:hover, a.card:focus-visible { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--green-dark); outline: none; }
   .card::before {
     content: ""; position: absolute; top: 0; left: 22px; right: 22px; height: 6px;
     background: var(--accent, var(--green));
     border-radius: 0 0 4px 4px;
   }
-  .card h2 { font-family: "Oswald", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; font-size: 26px; margin: 6px 0 8px; color: var(--green-dark); }
+  .card h2 { font-family: "Oswald", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; font-size: 26px; line-height: 1.1; margin: 6px 0 8px; color: var(--green-dark); }
+  .card-head { display: flex; align-items: center; gap: 14px; margin: 6px 0 12px; }
+  .card-head h2 { margin: 0; }
+  .app-icon { width: 72px; height: 72px; flex: none; border-radius: 16px; box-shadow: 0 3px 8px rgba(31,64,48,.25); object-fit: cover; }
+  .app-icon.placeholder { display: grid; place-items: center; font-size: 34px; background: var(--paper-2); border: 2px dashed var(--orange); box-shadow: none; }
+  .card.soon .app-icon { filter: saturate(.85); }
+  .beta {
+    position: absolute; top: 16px; right: 16px;
+    font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .12em; font-size: 11px;
+    color: #fff; background: var(--orange); padding: 3px 8px; border-radius: 3px; transform: rotate(3deg);
+    box-shadow: 1px 1px 0 var(--green-dark);
+  }
+  .card { padding-top: 40px; }
+  .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .status { text-decoration: none; }
+  a.status.live:hover, a.status.live:focus-visible { background: var(--green-dark); }
+  .privacy { font-size: 14px; color: #5b6b61; text-decoration: underline; text-underline-offset: 3px; }
+  .privacy:hover { color: var(--green); }
   .card p { margin: 0 0 20px; flex: 1; }
   .status {
     align-self: flex-start;
@@ -148,20 +164,23 @@
   <section class="apps" aria-labelledby="apps-label">
     <h2 id="apps-label" class="section-label">From the shop</h2>
     <div class="grid">
-      <a class="card" href="https://crossiceapp.github.io/crossice/" style="--accent: var(--blue)">
-        <h2>CrossIce</h2>
-        <p>For youth hockey by youth hockey. Free for the love of the game!</p>
-        <span class="status live">Open the app</span>
-      </a>
+      <div class="card" style="--accent: var(--blue)">
+        <span class="beta">Early Access</span>
+        <div class="card-head"><img class="app-icon" src="icon-crossice.png" alt="CrossIce app icon" width="72" height="72"><h2>CrossIce</h2></div>
+        <p>Draw up drills on a digital rink in seconds. Built by youth hockey, for youth hockey, and free for the love of the game.</p>
+        <div class="card-foot"><a class="status live" href="https://crossiceapp.github.io/crossice/" target="_blank" rel="noopener">Open the app</a><a class="privacy" href="/crossice-privacy">Privacy</a></div>
+      </div>
       <div class="card soon" style="--accent: var(--orange)">
-        <h2>Grub Slinger</h2>
-        <p>Making dinner decisions easier for busy people.</p>
-        <span class="status soon">Coming soon</span>
+        <span class="beta">Early Access</span>
+        <div class="card-head"><img class="app-icon" src="icon-grubslinger.png" alt="Grub Slinger app icon" width="72" height="72"><h2>Grub Slinger</h2></div>
+        <p>Dinner roulette, Wild West style. Spin it, fire it, eat it.</p>
+        <div class="card-foot"><span class="status soon">Coming soon</span><a class="privacy" href="/grubslinger-privacy">Privacy</a></div>
       </div>
       <div class="card soon" style="--accent: var(--tan)">
-        <h2>A Better Form</h2>
-        <p>Every day is a chance for a better you.</p>
-        <span class="status soon">Coming soon</span>
+        <span class="beta">Early Access</span>
+        <div class="card-head"><img class="app-icon" src="icon-abetterform.png" alt="A Better Form app icon" width="72" height="72"><h2>A Better Form</h2></div>
+        <p>Train, stretch, fuel, and hydrate, all tracked in one place. Every day is a chance for a better you.</p>
+        <div class="card-foot"><span class="status soon">Coming soon</span><a class="privacy" href="/abetterform-privacy">Privacy</a></div>
       </div>
     </div>
   </section>
@@ -170,7 +189,7 @@
 <footer>
   <span class="sig">Built by hand, one fix at a time.</span>
   Questions or feedback? <a href="mailto:hello@thegeniusworkshop.com">hello@thegeniusworkshop.com</a><br>
-  © 2026 The Genius Workshop
+  <a href="/privacy">Privacy</a> · © 2026 The Genius Workshop
 </footer>
 
 </body>
