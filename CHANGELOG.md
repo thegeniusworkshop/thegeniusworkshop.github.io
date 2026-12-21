@@ -2,6 +2,16 @@
 
 Newest changes at the top.
 
+## 2026-12-21 (update 4): A Better Form is live
+**Files:** index.html, CHANGELOG.md
+
+- A Better Form card switched from "Coming soon" to live, with an "Open the app" button linking to abetterform.thegeniusworkshop.com (opens in a new tab)
+
+## 2026-12-21 (update 3): change log
+**Files:** CHANGELOG.md
+
+- Added this change log
+
 ## 2026-12-21 (update 2): icons, Early Access, privacy pages
 **Files:** index.html, icon-crossice.png, icon-grubslinger.png, icon-abetterform.png, privacy.html, crossice-privacy.html, grubslinger-privacy.html, abetterform-privacy.html
 
