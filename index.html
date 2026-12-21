@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Genius Workshop</title>
+<meta name="description" content="The Genius Workshop: where happy little fixes happen every day. Home of CrossIce, Grub Slinger, and A Better Form.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="The Genius Workshop">
+<meta property="og:description" content="Where happy little fixes happen every day.">
+<meta property="og:image" content="https://thegeniusworkshop.com/workshop-sketch.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f5efe0;
+    --paper-2: #efe8da;
+    --ink: #24382c;
+    --green: #2f5d43;
+    --green-dark: #1f4030;
+    --brown: #9a5b2e;
+    --tan: #c98a55;
+    --blue: #1aa6c9;
+    --orange: #f47b20;
+    --graphite: #8a8a84;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.5;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+  /* faint drafting-paper grid */
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(138,138,132,.10) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(138,138,132,.10) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  main { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 56px 24px 40px; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 24px; }
+  .hero-art { width: 100%; max-width: 460px; height: auto; justify-self: center; mix-blend-mode: multiply;
+    -webkit-mask-image: radial-gradient(ellipse 58% 56% at 50% 50%, #000 70%, transparent 100%);
+    mask-image: radial-gradient(ellipse 58% 56% at 50% 50%, #000 70%, transparent 100%); }
+  .hero-text { text-align: left; }
+  .hero-text .rule { margin-left: 0; }
+  .hero-text .tagline { margin: 0; }
+  .jump { display: inline-block; margin-top: 26px; font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .12em; font-size: 14px; color: var(--green); text-decoration: none; border-bottom: 2px solid var(--orange); padding-bottom: 2px; }
+  .jump:hover { color: var(--green-dark); }
+  h1 {
+    font-family: "Oswald", sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    font-size: clamp(34px, 6vw, 60px);
+    line-height: 1.05;
+    margin: 0;
+    color: var(--green-dark);
+  }
+  h1 .the { display: block; font-size: .42em; letter-spacing: .3em; color: var(--brown); font-weight: 500; margin-bottom: 4px; }
+  .rule {
+    width: 160px; height: 10px; margin: 18px auto;
+    background:
+      linear-gradient(90deg, var(--blue) 0 10px, transparent 10px 16px, var(--orange) 16px 26px, transparent 26px 32px) left / 32px 10px no-repeat,
+      linear-gradient(var(--brown), var(--brown)) 40px 4px / calc(100% - 80px) 2px no-repeat,
+      linear-gradient(90deg, transparent 0 6px, var(--orange) 6px 16px, transparent 16px 22px, var(--blue) 22px 32px) right / 32px 10px no-repeat;
+  }
+  .tagline { font-size: clamp(18px, 2.4vw, 22px); color: var(--ink); margin: 0 auto; max-width: 560px; }
+
+  section.apps { margin-top: 64px; }
+  .section-label {
+    font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .2em;
+    font-size: 14px; color: var(--brown); text-align: center; margin: 0 0 22px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+  .card {
+    position: relative;
+    background: #fffdf8;
+    border: 2px solid var(--green-dark);
+    border-radius: 10px;
+    padding: 26px 24px 24px;
+    box-shadow: 5px 5px 0 var(--green-dark);
+    display: flex; flex-direction: column;
+    text-decoration: none; color: inherit;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  a.card:hover, a.card:focus-visible { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--green-dark); outline: none; }
+  .card::before {
+    content: ""; position: absolute; top: 0; left: 22px; right: 22px; height: 6px;
+    background: var(--accent, var(--green));
+    border-radius: 0 0 4px 4px;
+  }
+  .card h2 { font-family: "Oswald", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; font-size: 26px; margin: 6px 0 8px; color: var(--green-dark); }
+  .card p { margin: 0 0 20px; flex: 1; }
+  .status {
+    align-self: flex-start;
+    font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .12em;
+    font-size: 13px; padding: 6px 12px; border-radius: 4px;
+  }
+  .status.live { background: var(--green); color: #fff; }
+  .status.live::after { content: " →"; }
+  .status.soon { background: var(--paper-2); color: var(--brown); border: 1.5px dashed var(--brown); }
+  .card.soon { border-style: dashed; box-shadow: 5px 5px 0 rgba(31,64,48,.25); }
+  .card.soon h2 { color: #4a5e52; }
+
+  footer {
+    position: relative; z-index: 1;
+    text-align: center; padding: 48px 24px 40px; color: #5b6b61; font-size: 15px;
+  }
+  footer a { color: var(--green); font-weight: 600; }
+  footer .sig { font-family: "Caveat", cursive; font-size: 24px; color: var(--brown); display: block; margin-bottom: 6px; }
+
+  @media (max-width: 760px) {
+    main { padding-top: 24px; }
+    .hero { grid-template-columns: 1fr; gap: 4px; }
+    .hero-art { max-width: 320px; }
+    .hero-text { text-align: center; }
+    .hero-text .rule { margin-left: auto; }
+    .hero-text .tagline { margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <header class="hero">
+    <img class="hero-art" src="workshop-sketch.jpg" width="900" height="1185" alt="Pencil-sketch drawing of a glowing lightbulb, half brain and half circuit board, clamped in a green C-clamp, with drafting measurements around it">
+    <div class="hero-text">
+      <h1><span class="the">The</span>Genius Workshop</h1>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="tagline">Where happy little fixes happen every day.</p>
+      <a class="jump" href="#apps-label">See what's in the shop ↓</a>
+    </div>
+  </header>
+
+  <section class="apps" aria-labelledby="apps-label">
+    <h2 id="apps-label" class="section-label">From the shop</h2>
+    <div class="grid">
+      <a class="card" href="https://crossiceapp.github.io/crossice/" style="--accent: var(--blue)">
+        <h2>CrossIce</h2>
+        <p>For youth hockey by youth hockey. Free for the love of the game!</p>
+        <span class="status live">Open the app</span>
+      </a>
+      <div class="card soon" style="--accent: var(--orange)">
+        <h2>Grub Slinger</h2>
+        <p>Making dinner decisions easier for busy people.</p>
+        <span class="status soon">Coming soon</span>
+      </div>
+      <div class="card soon" style="--accent: var(--tan)">
+        <h2>A Better Form</h2>
+        <p>Every day is a chance for a better you.</p>
+        <span class="status soon">Coming soon</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="sig">Built by hand, one fix at a time.</span>
+  Questions or feedback? <a href="mailto:hello@thegeniusworkshop.com">hello@thegeniusworkshop.com</a><br>
+  © 2026 The Genius Workshop
+</footer>
+
+</body>
+</html>
